@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Honest Heart — To Lilian ❤️ From Elvis</title>
+
+<style>
+:root { --sky-light:#eaf6ff; --sky-main:#b7dcf6; --sky-deep:#7fb7dd; --lux-white:rgba(255,255,255,0.95); --raw-blue:#1e3a8a; --vulnerable-purple:#5b21b6; --honest-teal:#0f766e; --jealous-green:#166534; --primary-text-color:#334155; --border-radius:12px; --transition:all 0.3s ease; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia','Times New Roman',serif;background:linear-gradient(135deg,var(--sky-light) 0%,var(--sky-main)50%,var(--sky-deep)100%);color:var(--primary-text-color);min-height:100vh}
+.navbar{position:fixed;top:0;left:0;right:0;height:70px;backdrop-filter:blur(12px);background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:space-between;padding:0 30px;z-index:1000;border-bottom:1px solid rgba(0,0,0,0.05)}
+.navbar span{font-weight:600;color:var(--raw-blue)}
+.navbar button{background:linear-gradient(135deg,var(--sky-main),var(--sky-deep));border:none;color:#fff;padding:8px 18px;border-radius:20px;cursor:pointer}
+.container{max-width:900px;margin:0 auto;padding-top:90px}
+.card{display:none;min-height:70vh;padding:40px 20px;position:relative;overflow:hidden}
+.card.active{display:block}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.25),rgba(0,0,0,0.35));z-index:1}
+.background-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1;filter:brightness(1.3) saturate(1.2) contrast(1.1)}
+.background-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1;filter:brightness(1.25) saturate(1.15) contrast(1.05)}
+.card-content{position:relative;z-index:2;background:transparent;border-radius:var(--border-radius);padding:40px;margin:0 auto;max-width:700px;box-shadow:none;backdrop-filter:none}
+h1{font-size:2.2rem;color:#000;text-align:center;margin-bottom:18px;text-shadow:0 2px 6px rgba(255,255,255,0.4),0 0 8px rgba(0,0,0,0.6)}
+p{text-align:center;font-size:1.05rem;line-height:1.6;margin-bottom:18px;color:#000;text-shadow:0 1px 4px rgba(255,255,255,0.3),0 0 5px rgba(0,0,0,0.5)}
+h2{font-size:1.4rem;color:#000;margin:20px 0 15px;text-shadow:0 2px 6px rgba(255,255,255,0.4),0 0 8px rgba(0,0,0,0.5)}
+.vulnerable-text,.raw-honesty,.jealousy-section{padding:18px;border-radius:12px;margin:18px 0;text-align:left;background:transparent;border:none}
+.vulnerable-text{border-left:none}
+.raw-honesty{border:none}
+.jealousy-section{border:none}
+.commitment-box{padding:20px;border-radius:12px;margin:18px 0;text-align:center;border:none;background:transparent}
+.buttons{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.buttons button{padding:12px 22px;border-radius:12px;border:none;cursor:pointer}
+.yes-btn{background:linear-gradient(135deg,var(--honest-teal),var(--jealous-green));color:#fff}
+.no-btn{background:linear-gradient(135deg,#64748b,#475569);color:#fff}
+.understand-btn{background:linear-gradient(135deg,var(--raw-blue),var(--vulnerable-purple));color:#fff}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:18px}
+.gallery-grid img,.gallery-grid video{width:100%;height:140px;object-fit:cover;border-radius:12px}
+.quote{font-style:italic;color:#000;margin:20px 0;text-shadow:0 1px 4px rgba(255,255,255,0.3),0 0 5px rgba(0,0,0,0.5)}
+.signature{text-align:right;margin-top:20px;font-weight:600;color:var(--raw-blue)}
+@media(max-width:768px){.container{padding-top:70px}.card-content{padding:24px}}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <span>Elvis ❤️ Lilian</span>
+  <button onclick="goGallery()">Gallery</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-highs-and-lows.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="cards"></div>
+<div id="celebration"></div>
+
+<script>
+// Local images and videos (populated from images folder)
+const localMedia = {
+  allMedia: [
+    // Videos
+    'images/favourite.mp4', 'images/love.mp4', 'images/love1.mp4',
+    // All lilian images
+    'images/lilian1.jpeg','images/lilian2.jpeg','images/lilian3.jpeg','images/lilian4.jpeg','images/lilian5.jpeg','images/lilian6.jpeg','images/lilian7.jpeg','images/lilian8.jpeg','images/lilian9.jpeg','images/lilian10.jpeg','images/lilian11.jpeg','images/lilian12.jpeg','images/lilian13.jpeg','images/lilian14.jpeg','images/lilian15.jpeg','images/lilian16.jpeg','images/lilian17.jpeg','images/lilian18.jpeg','images/lilian19.jpeg','images/lilian20.jpeg','images/lilian21.jpeg','images/lilian22.jpeg','images/lilian23.jpeg','images/lilian24.jpeg','images/lilian25.jpeg','images/lilian26.jpeg','images/lilian27.jpeg','images/lilian28.jpeg','images/lilian29.jpeg','images/lilian30.jpeg','images/lilian31.jpeg','images/lilian32.jpeg','images/lilian33.jpeg','images/lilian34.jpeg','images/lilian35.jpeg',
+    // Other images
+    'images/us1.jpeg','images/us2.jpeg','images/elvis1.jpeg','images/elvis2.jpeg','images/elvis3.jpeg','images/elvis4.jpeg','images/elvis5.jpeg','images/elvis6.jpeg','images/elvis7.jpeg','images/elvis8.jpeg','images/elvis9.jpeg','images/elvis10.jpeg','images/elvis11.jpeg','images/elvis12.jpeg','images/elvis13.jpeg','images/elvis14.jpeg','images/elvis15.jpeg','images/elvis16.jpeg','images/elvis17.jpeg','images/elvis18.jpeg','images/elvis19.jpeg','images/elvis20.jpeg','images/elvis21.jpeg','images/elvis22.jpeg','images/lilianyong.jpeg','images/lilianschool.jpeg','images/lilianschool2.jpeg','images/lilianschool3.jpeg','images/family.jpeg'
+  ],
+  gallery: [
+    // Image files only for question backgrounds
+    'images/lilian1.jpeg','images/lilian2.jpeg','images/lilian3.jpeg','images/lilian4.jpeg','images/lilian5.jpeg','images/lilian6.jpeg','images/lilian7.jpeg','images/lilian8.jpeg','images/lilian9.jpeg','images/lilian10.jpeg','images/lilian11.jpeg','images/lilian12.jpeg','images/lilian13.jpeg','images/lilian14.jpeg','images/lilian15.jpeg','images/lilian16.jpeg','images/lilian17.jpeg','images/lilian18.jpeg','images/lilian19.jpeg','images/lilian20.jpeg','images/lilian21.jpeg','images/lilian22.jpeg','images/lilian23.jpeg','images/lilian24.jpeg','images/lilian25.jpeg','images/lilian26.jpeg','images/lilian27.jpeg','images/lilian28.jpeg','images/lilian29.jpeg','images/lilian30.jpeg','images/lilian31.jpeg','images/lilian32.jpeg','images/lilian33.jpeg','images/lilian34.jpeg','images/lilian35.jpeg','images/us1.jpeg','images/us2.jpeg','images/elvis1.jpeg','images/elvis2.jpeg','images/elvis3.jpeg','images/elvis4.jpeg','images/elvis5.jpeg','images/elvis6.jpeg','images/elvis7.jpeg','images/elvis8.jpeg','images/elvis9.jpeg','images/elvis10.jpeg','images/elvis11.jpeg','images/elvis12.jpeg','images/elvis13.jpeg','images/elvis14.jpeg','images/elvis15.jpeg','images/elvis16.jpeg','images/elvis17.jpeg','images/elvis18.jpeg','images/elvis19.jpeg','images/elvis20.jpeg','images/elvis21.jpeg','images/elvis22.jpeg','images/lilianyong.jpeg','images/lilianschool.jpeg','images/lilianschool2.jpeg','images/lilianschool3.jpeg','images/family.jpeg'
+  ],
+  backgrounds: ['images/favourite.mp4','images/love.mp4']
+};
+
+const container = document.getElementById('cards');
+
+// Intro card with a soft video background
+container.innerHTML += `
+<div class="card active" id="intro">
+  <video class="background-video" autoplay muted loop playsinline>
+    <source src="${localMedia.backgrounds[0]}" type="video/mp4">
+  </video>
+  <div class="card-content">
+    <h1>An Open Letter to My Lilian</h1>
+    <p>Dear Lilian — I'm sorry. I know I've been a bad person the last couple of days, and I need to say this plainly: I'm sorry for the ways my thoughts and my fear made me act. I want you to see the real me — not the acting out, the jealous moments, or the harsh words, but the man who loves you more than anything.</p>
+    <div class="buttons">
+      <button class="understand-btn" onclick="showCard('letter')">I Understand – Let's Begin</button>
+    </div>
+  </div>
+</div>`;
+
+// Letter card with deeper apology and explanation
+container.innerHTML += `
+<div class="card" id="letter">
+  <video class="background-video" autoplay muted loop playsinline>
+    <source src="${localMedia.backgrounds[1]}" type="video/mp4">
+  </video>
+  <div class="card-content">
+    <h1>My Honest Heart</h1>
+    <p>Lilian — I need to be honest in a way I haven't been. The last days, I didn't show you my best self. I let my fear and my thoughts drive me into actions that hurt you. For that I am truly sorry.</p>
+
+    <h2>About the way I acted</h2>
+    <div class="vulnerable-text">
+      I realise now my thoughts twist small things into big threats. When I read your messages and you seem quiet or a little distant, my mind fills in a story where you're bored of me or finding attention elsewhere. That story makes me act out — clingy, jealous, defensive — and it pushes you away. I am sorry for the pressure that puts on you.
+    </div>
+
+    <h2>Why I behave this way</h2>
+    <div class="raw-honesty">
+      I only do the things I do because I'm desperate to know you still love me. Not because I doubt you, but because I doubt myself. Sometimes I read jokes or small words and imagine hidden meanings — that someone else is giving you the affection I crave. That fear overwhelms me. I'm working on it, and I want you to know this comes from a place of love, not control.
+    </div>
+
+    <h2>My jealousy — and my plea</h2>
+    <div class="jealousy-section">
+      Yes, I get jealous. Seeing you with friends or thinking you find happiness elsewhere makes me angry and small. I know that isn't fair to you. I will keep working on this. I ask only for patience and a chance to explain my feelings without being judged.
+    </div>
+
+    <h2>How I want to move forward</h2>
+    <div class="commitment-box">
+      Lilian, I will stick by you no matter what. If you can explain how you feel, I'm ready to listen — truly listen — and change. If you can't explain right now, that's okay too; I can wait and be patient. My love for you is the reason I keep trying.
+    </div>
+
+    <p class="quote">"I am sorry for the times my fear became my voice. I will do better. I will be better."</p>
+
+    <p>Will you give me a chance to show you the man I want to be — a calm, trusting, loving man who hears you and supports you?</p>
+
+    <div class="buttons">
+      <button class="yes-btn" onclick="showCard('question-0')">Yes, with all my heart</button>
+      <button class="no-btn" onclick="showCard('no')">I need time</button>
+    </div>
+
+    <div class="signature">Forever yours,<br>Elvis</div>
+  </div>
+</div>`;
+
+// Questions (each question gets its own slide with a photo background)
+const questions = [
+  "Do you feel safe being yourself with me?",
+  "Do you know I care even when I’m quiet?",
+  "Do you feel appreciated by me?",
+  "Do you feel heard when you speak?",
+  "Do you know I don’t expect perfection?",
+  "Do you feel calm when you think of us?",
+  "Do you trust my intentions?",
+  "Do you feel respected by my love?",
+  "Do you know I choose you daily?",
+  "Do you feel supported by me?",
+  "Do you know your feelings matter?",
+  "Do you feel comfortable taking space?",
+  "Do you believe we're growing together?",
+  "Do you know I'm learning for you?",
+  "Do you feel valued just as you are?",
+  "Do you trust we can talk through things?",
+  "Do you know I'm here for the long run?",
+  "Do you feel secure with my heart?",
+  "Do you feel loved in quiet moments?",
+  "Would you like to keep building this with me?"
+];
+
+const answers = Array(questions.length).fill(null);
+
+questions.forEach((q, i) => {
+  const bg = localMedia.gallery[i % localMedia.gallery.length] || localMedia.gallery[0];
+  container.innerHTML += `
+  <div class="card" id="question-${i}">
+    <img class="background-photo" src="${bg}" alt="">
+    <div class="card-content">
+      <h1>Question ${i+1}</h1>
+      <p style="text-align:center;font-size:1.15rem;">${q}</p>
+      <div class="buttons">
+        <button class="yes-btn" onclick="answerQuestion(${i}, true)">Yes</button>
+        <button class="no-btn" onclick="answerQuestion(${i}, false)">No</button>
+      </div>
+      <div style="text-align:center;margin-top:12px;"><button class="understand-btn" onclick="showCard('intro')">Back to Start</button></div>
+    </div>
+  </div>`;
+});
+
+// No / time card
+container.innerHTML += `
+<div class="card" id="no">
+  <div class="card-content">
+    <h1>Take Your Time</h1>
+    <p>I understand. If you need space, take it. I'll be here when you're ready — patient, respectful, and loving.</p>
+    <div class="buttons"><button class="understand-btn" onclick="showCard('intro')">Back</button></div>
+  </div>
+</div>`;
+
+// Gallery card
+container.innerHTML += `
+<div class="card" id="gallery">
+  <div class="card-content">
+    <h1>Moments We Shared</h1>
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <div class="buttons"><button class="understand-btn" onclick="showCard('intro')">Back to Letter</button></div>
+  </div>
+</div>`;
+
+// answer handling and navigation
+function answerQuestion(index, value){ answers[index]=value; const next = index+1; if(next < questions.length){ showCard('question-'+next); } else { showCard('gallery'); }
+}
+
+// Populate gallery with all local images and videos
+const galleryGrid = document.getElementById('gallery-grid');
+localMedia.allMedia.forEach(src=>{
+  if(src.includes('.mp4')){
+    const v = document.createElement('video'); v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.style.cursor='pointer'; galleryGrid.appendChild(v);
+  } else {
+    const img = document.createElement('img'); img.src = src; img.alt = ''; img.style.cursor='pointer'; galleryGrid.appendChild(img);
+  }
+});
+
+function showCard(id){ document.querySelectorAll('.card').forEach(c=>c.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function goGallery(){ showCard('gallery'); }
+
+// Start background music when user interacts
+document.body.addEventListener('click', function startMusic(){ const m=document.getElementById('music'); if(m && m.paused){ m.play().catch(()=>{}); } document.body.removeEventListener('click', startMusic); });
+
+</script>
+</body>
+</html>
